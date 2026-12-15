@@ -1,0 +1,100 @@
+<p>
+    Se presentan los proyectos principales generados con diversas tecnologías, ya cargados
+    directamente en un servidor de prueba y 100% funcionales.
+</p>
+
+<div class="tabs-contenedor">
+    <div class="tabs-barra" role="tablist">
+        @for (pestana of pestanas; track pestana.id) {
+        <button type="button" role="tab" class="tab-btn" [class.activa]="tabActiva() === pestana.id"
+            [attr.aria-selected]="tabActiva() === pestana.id" (click)="seleccionarTab(pestana.id)">
+            {{ pestana.titulo }}
+        </button>
+        }
+    </div>
+
+    <div class="tabs-panel" role="tabpanel">
+        <h3>{{ pestanaActual().titulo }}</h3>
+        <p>{{ pestanaActual().subtitulo }}</p>
+
+        @if (pestanaActual().parrafos.length > 0 || pestanaActual().enlacePrincipal) {
+        <div class="e-comerce-texto">
+            @for (parrafo of pestanaActual().parrafos; track parrafo) {
+            <p>{{ parrafo }}</p>
+            }
+
+            @if (pestanaActual().enlacePrincipal; as link) {
+            <span>link: </span>
+            <a [href]="link.url" class="e-commerce-url" target="_blank" rel="noopener noreferrer">
+                {{ link.texto }}
+            </a>
+            }
+        </div>
+        }
+
+        @if (pestanaActual().tarjetas.length > 0) {
+        <div class="tarjetas-grid">
+            @for (tarjeta of pestanaActual().tarjetas; track tarjeta.titulo; let i = $index) {
+            <article class="tarjeta">
+                <button type="button" class="tarjeta-img-btn" [attr.aria-label]="'Ampliar imagen: ' + tarjeta.titulo"
+                    (click)="abrirModal(i)">
+                    <img class="tarjeta-img" [src]="tarjeta.imagen" [alt]="tarjeta.alt" loading="lazy" />
+                </button>
+                <div class="tarjeta-cuerpo">
+                    <h4 class="tarjeta-titulo">{{ tarjeta.titulo }}</h4>
+                    <p class="tarjeta-desc">{{ tarjeta.descripcion }}</p>
+                    <a class="tarjeta-link" [href]="tarjeta.enlace" target="_blank" rel="noopener noreferrer">
+                        {{ tarjeta.textoEnlace }}
+                    </a>
+                </div>
+            </article>
+            }
+        </div>
+        }
+    </div>
+</div>
+
+@if (imagenActiva(); as img) {
+<div class="modal-fondo" role="dialog" aria-modal="true" [attr.aria-label]="img.titulo" (click)="cerrarModal()"
+    (window:keydown.escape)="cerrarModal()" (window:keydown.arrowLeft)="anteriorImagen()"
+    (window:keydown.arrowRight)="siguienteImagen()">
+    <div class="modal-contenido" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-cerrar" aria-label="Cerrar vista ampliada" (click)="cerrarModal()">
+            &times;
+        </button>
+
+        <div class="modal-visor">
+            @if (pestanaActual().tarjetas.length > 1) {
+            <button type="button" class="modal-nav" aria-label="Imagen anterior" (click)="anteriorImagen()">
+                &#10094;
+            </button>
+            }
+
+            <img class="modal-img" [src]="img.imagen" [alt]="img.alt" />
+
+            @if (pestanaActual().tarjetas.length > 1) {
+            <button type="button" class="modal-nav" aria-label="Imagen siguiente" (click)="siguienteImagen()">
+                &#10095;
+            </button>
+            }
+        </div>
+
+        <p class="modal-pie">
+            {{ (indiceModal() ?? 0) + 1 }} / {{ pestanaActual().tarjetas.length }} —
+            {{ img.titulo }} — {{ img.descripcion }}
+        </p>
+        @if (pestanaActual().tarjetas.length > 1) {
+        <div class="modal-miniaturas" role="group" aria-label="Miniaturas de capturas">
+            @for (item of pestanaActual().tarjetas; track item.titulo; let i = $index) {
+            <button type="button" class="miniatura-btn" [class.activa]="indiceModal() === i"
+                [attr.aria-label]="'Ver captura: ' + item.titulo"
+                [attr.aria-current]="indiceModal() === i ? 'true' : null" (click)="abrirModal(i)">
+                <img class="miniatura-img" [src]="item.imagen" [alt]="item.alt" />
+            </button>
+            }
+        </div>
+        }
+
+    </div>
+</div>
+}

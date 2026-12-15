@@ -1,0 +1,36 @@
+/* menu-superior.component.css */
+:host {
+    display: block;
+    position: sticky;
+    z-index: 1000;
+}
+
+
+
+.menu-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+    
+}
+
+.nav-pill {
+    text-decoration: none;
+    color: #050505;
+    background-color: #679df4;
+    padding: 0.65rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, sans-serif;
+    border: 2px solid transparent;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-pill:hover {
+    transform: scale(1.08);
+    background-color: #6366f1;
+    color: #ffffff;
+    box-shadow: 0 6px 15px rgba(99, 102, 241, 0.35);
+}

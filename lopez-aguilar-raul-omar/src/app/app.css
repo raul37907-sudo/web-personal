@@ -1,0 +1,45 @@
+.menu-superior {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 70px;
+    box-sizing: border-box;
+    background-color: #2319b0;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.franja-vista-matrix {
+    display: block;
+    width: 100%;
+    height: 4.5cm;
+    margin: 50px 0 0;
+    /* Empieza justo debajo de los 50px del menú azul */
+    overflow: hidden;
+}
+
+.main {
+    border-radius: 50px;
+    width: 50%;
+    height: fit-content;
+    min-height: 0;
+    margin: 0cm auto 0rem;
+    /* Ya no suma 80px porque .franja-vista-matrix ya bajó */
+    padding: 24px 32px;
+    box-sizing: border-box;
+    background-color: rgba(173, 192, 114, 0.397);
+}
+
+
+.seccion {
+    min-height: 0;
+    /* Quita el 100vh que estiraba .main hacia abajo */
+    padding: 1.5rem 2rem;
+    scroll-margin-top: 80px;
+    border-bottom: 1px solid #e5e7eb;
+}
