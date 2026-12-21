@@ -1,25 +1,39 @@
-/* menu-superior.component.css */
-:host {
+:host,
+.navbar {
     display: block;
-    position: sticky;
-    z-index: 1000;
+    width: 100%;
+    height: 100%;
 }
 
-
-
 .menu-container {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 3rem;
-    
+    gap: 0.75rem;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    overflow: hidden;
+}
+
+.matrix-fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
 }
 
 .nav-pill {
+    display: flex;
+    position: relative;
+    z-index: 1;
     text-decoration: none;
-    color: #050505;
-    background-color: #679df4;
+    color: #f0eded;
+    background-color: transparent;
     padding: 0.65rem 2rem;
     border-radius: 50px;
     font-weight: 600;
@@ -30,7 +44,34 @@
 
 .nav-pill:hover {
     transform: scale(1.08);
-    background-color: #6366f1;
-    color: #ffffff;
-    box-shadow: 0 6px 15px rgba(99, 102, 241, 0.35);
+    background-color: transparent;
+    color: #f03131;
+    box-shadow: 0 6px 15px rgba(214, 241, 107, 0.35);
+}
+
+@media (max-width: 768px) {
+
+
+    :host,
+    .navbar,
+    .menu-container {
+
+        height: auto;
+        min-height: 100%;
+    }
+
+    .menu-container {
+
+        gap: 0.25em 0.3rem;
+        padding: 0.4rem 0.5rem;
+        box-sizing: border-box;
+    }
+
+    .nav-pill {
+        padding: 0.35rem 0.65rem;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        background-color: rgba(0, 0, 0, 0.55);
+        text-shadow: 0 1px 3px #000000;
+    }
 }

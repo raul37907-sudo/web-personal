@@ -1,4 +1,5 @@
 <style>
+  
   :host {
     --bright-blue: oklch(51.01% 0.274 263.83);
     --electric-violet: oklch(53.18% 0.28 296.97);
@@ -31,18 +32,17 @@
     -moz-osx-font-smoothing: grayscale;
     display: block;
     height: 100dvh;
+    
   }
+
+
 
   h1 {
     font-size: 3.125rem;
     color: var(--gray-900);
-    font-weight: 500;
+
     line-height: 100%;
-    letter-spacing: -0.125rem;
-    margin: 0;
-    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
+
   }
 
   p {
@@ -50,27 +50,13 @@
     color: var(--gray-700);
   }
 
-  main {
-    width: 100%;
-    min-height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
-    box-sizing: inherit;
-    position: relative;
-  }
-
-  .angular-logo {
-    max-width: 9.2rem;
-  }
-
   .content {
     display: flex;
     justify-content: space-around;
-    width: 100%;
+    width: 90%;
     max-width: 700px;
     margin-bottom: 3rem;
+
   }
 
   .content h1 {
@@ -174,63 +160,94 @@
 </style>
 
 
+<app-menu-superior class="menu-superior"></app-menu-superior>
+
 
 <section id="bienvenido" class="seccion">
-  <app-vista-matrix class="franja-vista-matrix"></app-vista-matrix>
+
 </section>
 
 <main class="main">
+  <app-vista-matrix class="matrix-main-fondo"></app-vista-matrix>
 
-  <app-menu-superior class="menu-superior"></app-menu-superior>
+  <!-- Columna 1: imagen centrada -->
+  <figure class="yo col-imagen">
+    <img src="/imagen-sobre-mi/yo.png" 
+    srcset="/imagen-sobre-mi/yo.png 2x"
+    alt="Retrato de Raúl Omar López Aguilar" class="imagen-perfil" loading="lazy" />
+  </figure>
 
-  <h2>Bienvenido a mi página web</h2>
+  <!-- Columna 2: saludo y nombre -->
+  <section  class="col-titulos">
+    <h2 class="saludo">Bienvenido a mi página web</h2>
+    <h1 class="nombre">{{ title() }}</h1>
+    <h3>¡la constancia de tú día a día,</h3> 
+    <h3>se convierte en la exelencia de tu vida!</h3>
+  </section>
 
-  <div class="content">
+  <!-- Columna 3: enlaces -->
+  <div class="col-enlaces">
+    <!-- aquí van tus enlaces (Explore the Docs, Learn with Tutorials, etc.) -->
 
-    <div class="left-side">
 
-      <h1>{{ title() }}</h1>
-      <p></p>
 
-      <small>¡la constancia de tú día a día, se convierte en la exelencia de tu vida!</small>
-    </div>
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <div class="pill-group">
-        @for (item of [
-        { title: 'Explore the Docs', link: 'https://angular.dev' },
-        { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
-        { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
-        { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
-        { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
-        { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
-        ]; track item.title) {
-        <a class="pill" [href]="item.link" target="_blank" rel="noopener">
-          <span>{{ item.title }}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" height="14" viewBox="0 -960 960 960" width="14" fill="currentColor">
-            <path
-              d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z" />
-          </svg>
-        </a>
-        }
-      </div>
-      <div class="social-links">
-        <a href="https://github.com/raul37907-sudo" aria-label="Github" target="_blank" rel="noopener">
-          <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" alt="Github">
-            <path
-              d="M12.3047 0C5.50634 0 0 5.50942 0 12.3047C0 17.7423 3.52529 22.3535 8.41332 23.9787C9.02856 24.0946 9.25414 23.7142 9.25414 23.3871C9.25414 23.0949 9.24389 22.3207 9.23876 21.2953C5.81601 22.0377 5.09414 19.6444 5.09414 19.6444C4.53427 18.2243 3.72524 17.8449 3.72524 17.8449C2.61064 17.082 3.81137 17.0973 3.81137 17.0973C5.04697 17.1835 5.69604 18.3647 5.69604 18.3647C6.79321 20.2463 8.57636 19.7029 9.27978 19.3881C9.39052 18.5924 9.70736 18.0499 10.0591 17.7423C7.32641 17.4347 4.45429 16.3765 4.45429 11.6618C4.45429 10.3185 4.9311 9.22133 5.72065 8.36C5.58222 8.04931 5.16694 6.79833 5.82831 5.10337C5.82831 5.10337 6.85883 4.77319 9.2121 6.36459C10.1965 6.09082 11.2424 5.95546 12.2883 5.94931C13.3342 5.95546 14.3801 6.09082 15.3644 6.36459C17.7023 4.77319 18.7328 5.10337 18.7328 5.10337C19.3942 6.79833 18.9789 8.04931 18.8559 8.36C19.6403 9.22133 20.1171 10.3185 20.1171 11.6618C20.1171 16.3888 17.2409 17.4296 14.5031 17.7321C14.9338 18.1012 15.3337 18.8559 15.3337 20.0084C15.3337 21.6552 15.3183 22.978 15.3183 23.3779C15.3183 23.7009 15.5336 24.0854 16.1642 23.9623C21.0871 22.3484 24.6094 17.7341 24.6094 12.3047C24.6094 5.50942 19.0999 0 12.3047 0Z" />
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/raul-omar-lopez-aguilar-37907b1b6/" aria-label="LinkedIn" target="_blank"
-          rel="noopener">
-          <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" alt="LinkedIn">
-            <path
-              d="M4.5 8.25H0V24H4.5V8.25ZM2.25 0C1.00875 0 0 1.00875 0 2.25C0 3.49125 1.00875 4.5 2.25 4.5C3.49125 4.5 4.5 3.49125 4.5 2.25C4.5 1.00875 3.49125 0 2.25 0ZM24 14.625V24H19.5V15C19.5 13.35 19.5 11.25 17.25 11.25C15 11.25 14.625 12.825 14.625 14.85V24H10.125V8.25H14V10H14C14.625 9.075 16.125 8.175 18.375 8.175C22.875 8.175 24 10.725 24 14Z" />
-          </svg>
-        </a>
+
+    <div class="content">
+
+      <div class="left-side">
+
+
+
 
       </div>
+      <div class="divider" role="separator" aria-label="Divider"></div>
+      <div class="right-side">
+        <div class="pill-group">
+          @for (item of [
+          { title: 'Explore the Docs', link: 'https://angular.dev' },
+          { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
+          { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
+          { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
+          { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
+          { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
+          ]; track item.title) {
+          <a class="pill" [href]="item.link" target="_blank" rel="noopener">
+            <span>{{ item.title }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" height="14" viewBox="0 -960 960 960" width="14" fill="currentColor">
+              <path
+                d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z" />
+            </svg>
+          </a>
+          }
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/raul37907-sudo" aria-label="Github" target="_blank" rel="noopener">
+            <svg width="45" height="34" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg" alt="Github">
+              <path
+                d="M12.3047 0C5.50634 0 0 5.50942 0 12.3047C0 17.7423 3.52529 22.3535 8.41332 23.9787C9.02856 24.0946 9.25414 23.7142 9.25414 23.3871C9.25414 23.0949 9.24389 22.3207 9.23876 21.2953C5.81601 22.0377 5.09414 19.6444 5.09414 19.6444C4.53427 18.2243 3.72524 17.8449 3.72524 17.8449C2.61064 17.082 3.81137 17.0973 3.81137 17.0973C5.04697 17.1835 5.69604 18.3647 5.69604 18.3647C6.79321 20.2463 8.57636 19.7029 9.27978 19.3881C9.39052 18.5924 9.70736 18.0499 10.0591 17.7423C7.32641 17.4347 4.45429 16.3765 4.45429 11.6618C4.45429 10.3185 4.9311 9.22133 5.72065 8.36C5.58222 8.04931 5.16694 6.79833 5.82831 5.10337C5.82831 5.10337 6.85883 4.77319 9.2121 6.36459C10.1965 6.09082 11.2424 5.95546 12.2883 5.94931C13.3342 5.95546 14.3801 6.09082 15.3644 6.36459C17.7023 4.77319 18.7328 5.10337 18.7328 5.10337C19.3942 6.79833 18.9789 8.04931 18.8559 8.36C19.6403 9.22133 20.1171 10.3185 20.1171 11.6618C20.1171 16.3888 17.2409 17.4296 14.5031 17.7321C14.9338 18.1012 15.3337 18.8559 15.3337 20.0084C15.3337 21.6552 15.3183 22.978 15.3183 23.3779C15.3183 23.7009 15.5336 24.0854 16.1642 23.9623C21.0871 22.3484 24.6094 17.7341 24.6094 12.3047C24.6094 5.50942 19.0999 0 12.3047 0Z" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/raul-omar-lopez-aguilar-37907b1b6/" aria-label="LinkedIn" target="_blank"
+            rel="noopener">
+            <svg width="45" height="35" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+              alt="LinkedIn">
+              <path
+                d="M4.5 8.25H0V24H4.5V8.25ZM2.25 0C1.00875 0 0 1.00875 0 2.25C0 3.49125 1.00875 4.5 2.25 4.5C3.49125 4.5 4.5 3.49125 4.5 2.25C4.5 1.00875 3.49125 0 2.25 0ZM24 14.625V24H19.5V15C19.5 13.35 19.5 11.25 17.25 11.25C15 11.25 14.625 12.825 14.625 14.85V24H10.125V8.25H14V10H14C14.625 9.075 16.125 8.175 18.375 8.175C22.875 8.175 24 10.725 24 14Z" />
+            </svg>
+          </a>
 
+          <a [href]="whatsAppUrl" target="_blank" rel="noopener noreferrer" class="titulo-seccion">
+            <svg xmlns="http://w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+            </svg>
+
+          </a>
+
+
+        </div>
+
+      </div>
     </div>
   </div>
 </main>
@@ -238,21 +255,23 @@
 
 <div class="contenedor-secciones">
 
-  <section id="sobre-mi" class="seccion">
-    <h3>Sobre Mí</h3>
+  <section id="sobre-mi" class="seccion-sobre-mi">
+    <h3> 🧑‍💻 Sobre Mí</h3>
     <app-sobre-mi></app-sobre-mi>
   </section>
 
   <section id="cursos-online" class="seccion">
-    <h3>Cursos Online</h3>
+    <h3>🎓 Educación y Extras 📚 📖</h3>
+    <app-cursos-online></app-cursos-online>
   </section>
 
   <section id="curriculum" class="seccion">
-    <h3>Currículum</h3>
+    <h3>📝 Currículum</h3>
   </section>
 
   <section id="portafolio" class="seccion">
-    <h3>Portafolio</h3>
+
+    <h3>💼 Portafolio</h3>
     <div class="portafolio-content">
 
       <app-portafolio></app-portafolio>

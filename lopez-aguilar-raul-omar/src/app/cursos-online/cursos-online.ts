@@ -6,4 +6,4 @@ import { Component } from '@angular/core';
   styleUrl: './cursos-online.css',
   templateUrl: './cursos-online.html',
 })
-export class CursosOnline {}
+export class CursosOnline { }

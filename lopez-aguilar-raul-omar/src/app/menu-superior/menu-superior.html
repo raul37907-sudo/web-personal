@@ -3,11 +3,13 @@
 <header class="navbar">
 
     <nav class="menu-container" aria-label="Menú principal">
-        <a href="#bienvenido" class="nav-pill">Web Personal</a>
-        <a href="#sobre-mi" class="nav-pill">Sobre Mí</a>
-        <a href="#cursos-online" class="nav-pill">Cursos Online</a>
-        <a href="#curriculum" class="nav-pill">Currículum</a>
-        <a href="#portafolio" class="nav-pill">Portafolio</a>
-    </nav>
+       <app-vista-matrix class="matrix-fondo"></app-vista-matrix>
+       <a href="#bienvenido" class="nav-pill" (click)="irASeccion($event, 'bienvenido')">Inicio</a>
+<a href="#sobre-mi" class="nav-pill" (click)="irASeccion($event, 'sobre-mi')">Sobre Mí</a>
+<a href="#cursos-online" class="nav-pill" (click)="irASeccion($event, 'cursos-online')">Educación</a>
+<a href="#curriculum" class="nav-pill" (click)="irASeccion($event, 'curriculum')">Currículum</a>
+<a href="#portafolio" class="nav-pill" (click)="irASeccion($event, 'portafolio')">Portafolio</a>
+
+    </nav>   
 
 </header>

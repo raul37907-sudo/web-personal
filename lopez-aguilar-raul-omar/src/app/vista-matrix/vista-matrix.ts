@@ -28,7 +28,7 @@ export class VistaMatrix implements OnDestroy {
 
     // Caracteres estilo Matrix (katakana, números y letras)
     const caracteres = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const tamanoFuente = 16;
+    const tamanoFuente = 10;
     const columnas = Math.floor(canvas.width / tamanoFuente);
 
     // Arreglo que guarda la posición vertical (Y) de cada columna de lluvia
